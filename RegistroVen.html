@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Inventario Integrado</title>
+    <link rel="stylesheet" href="RegistroVen.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    
+    <label class="menu-label-container">
+        <input class="lineas-check" type="checkbox" id="menu-toggle">
+        
+        <div class="Lineas">
+            <span class="top_line common"></span>
+            <span class="middle_line common"></span>
+            <span class="bottom_line common"></span>
+        </div>
+
+        <div class="Menu">
+            <h1 class="menu_titulo" data-i18n="menu"> Menú </h1>
+            <ul>
+                <li><a href="#"><i class="fas fa-user"></i><span>Usuarios</span></a></li>
+                <li><a href="#"><i class="fas fa-clipboard-list"></i><span>Inventario</span></a></li>
+                <li><a href="#"><i class="fas fa-cart-plus"></i><span>Registro De Ventas</span></a></li>
+                <li><a href="#"><i class="fas fa-chart-line"></i><span>Reporte De Ventas</span></a></li>
+                <li><a href="#"><i class="fas fa-wallet"></i><span>Registro De Gastos</span></a></li>
+                <li><a href="#"><i class="fas fa-file-invoice-dollar"></i><span>Reporte De Gastos</span></a></li>
+                <li><a href="#"><i class="fas fa-cogs"></i><span>Ajustes</span></a></li>
+            </ul>
+        </div>
+    </label>
+    <div class="inventory-fullscreen" id="inventory-fullscreen"> 
+        <header class="app-header">
+            <div class="header-top">
+                <div class="logo-placeholder-left"></div> 
+                
+                <div class="menu-settings">
+                    <div class="logo-image-container">
+                        <div class="logo-image-container">
+                          <img src="assets/Logo_Empren.png" alt="Logo de mi negocio" class="custom-logo"> 
+                        </div>
+                    </div>
+                    <i class="fas fa-cog menu-cog"></i> 
+                </div>
+            </div>
+
+            <h1 class="inventory-title">REGISTRO DE INVENTARIO</h1>
+            
+            <div class="separator-dots">
+                <span>★</span><span>.</span><span>.</span><span>.</span><span>.</span><span>★</span>
+            </div>
+        </header>
+        
+        <main class="inventory-main">
+            <div class="action-buttons-row">
+                <div class="action-button arrow-left" id="open-modal-btn">
+                    INSERTAR NUEVO<br>PRODUCTO
+                </div>
+                <div class="action-button arrow-right">
+                    INSERTAR<br>NÚMERO DE INVENTARIO
+                </div>
+            </div>
+
+            <table class="inventory-table">
+                <tbody id="inventory-list">
+                    <tr data-product="Lápiz" data-image="pencil">
+                        <td class="product-info">
+                            <img src="images/pencil.png" alt="Lápiz" class="product-image"> 
+                        </td>
+                        <td class="inventory-qty">140</td>
+                        <td class="actions">
+                            <span class="qty-btn add" data-action="add">+</span>
+                            <span class="qty-btn subtract" data-action="subtract">-</span>
+                        </td>
+                    </tr>
+                    <tr data-product="Cuaderno" data-image="notebook">
+                        <td class="product-info">
+                            <img src="images/notebook.png" alt="Cuaderno" class="product-image">
+                        </td>
+                        <td class="inventory-qty">300</td>
+                        <td class="actions">
+                            <span class="qty-btn add" data-action="add">+</span>
+                            <span class="qty-btn subtract" data-action="subtract">-</span>
+                        </td>
+                    </tr>
+                    <tr data-product="Borrador" data-image="eraser">
+                        <td class="product-info">
+                            <img src="images/eraser.png" alt="Borrador" class="product-image">
+                        </td>
+                        <td class="inventory-qty">287</td>
+                        <td class="actions">
+                            <span class="qty-btn add" data-action="add">+</span>
+                            <span class="qty-btn subtract" data-action="subtract">-</span>
+                        </td>
+                    </tr>
+                    <tr data-product="Sacapuntas" data-image="sharpener">
+                        <td class="product-info">
+                            <img src="images/sharpener.png" alt="Sacapuntas" class="product-image">
+                        </td>
+                        <td class="inventory-qty">100</td>
+                        <td class="actions">
+                            <span class="qty-btn add" data-action="add">+</span>
+                            <span class="qty-btn subtract" data-action="subtract">-</span>
+                        </td>
+                    </tr>
+                    <tr class="new-product-entry">
+                        <td class="product-input">
+                            <input type="text" id="new-product-name" placeholder="Ingresé producto">
+                        </td>
+                        <td class="qty-input">
+                            <input type="number" id="new-product-qty" placeholder="Ingrese cantidad" min="0">
+                        </td>
+                        <td class="actions">
+                            <span class="qty-btn add" id="add-new-product" data-action="add">+</span>
+                            <span class="qty-btn subtract" data-action="subtract">-</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <button class="save-changes-btn" id="save-changes-btn">
+                GUARDAR CAMBIOS
+            </button>
+        </main>
+
+        <footer class="app-footer">
+            <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+        </footer>
+    </div>
+    
+    <div id="new-product-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="back-btn" id="close-modal-btn"><i class="fas fa-undo-alt"></i></span>
+            </div>
+            
+            <h2 class="modal-title">INGRESA UN NUEVO PRODUCTO</h2>
+            
+            <form id="product-registration-form">
+                <div class="image-section">
+                    <img src="images/sharpener.png" alt="Imagen del Producto" class="product-placeholder-image">
+                    <button type="button" class="btn-image-add">Agregar imagen del producto</button>
+                </div>
+                
+                <div class="input-group full-width">
+                    <label for="modal-name">Nombre:</label>
+                    <input type="text" id="modal-name" placeholder="Escriba el nombre" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="modal-quantity">Cantidad:</label>
+                    <input type="number" id="modal-quantity" value="150" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="modal-price">Precio:</label>
+                    <input type="number" id="modal-price" value="2500" required>
+                </div>
+                
+                <button type="submit" class="btn-add-product">AGREGAR PRODUCTO</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="RegistroVen.js"></script>
+</body>
+</html>

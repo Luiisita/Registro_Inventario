@@ -1,0 +1,576 @@
+/* --- Variables y Reset --- */
+:root {
+    /* --- NUEVOS COLORES BASADOS EN LA PALETA --- */
+    --primary-color: #B6A999; /* Khaki (Marrón suave, Color principal de enfoque/líneas) */
+    --secondary-color: #F5F6F7; /* Anti-flash white (Fondo claro general) */
+    --tertiary-color: #E5DED3; /* Bone (Nuevo color para fondos de elementos, botones) */
+    
+    --text-dark: #333333; /* Texto oscuro, usamos un gris oscuro */
+    --text-light: #F5F6F7; /* Texto para fondos oscuros */
+    
+    --font-header: 'Roboto Slab', serif; 
+    --font-body: 'Montserrat', sans-serif; 
+    
+    --line-color: #B6A999; /* Khaki (Misma que primary) */
+    --modal-bg: #F5F6F7; /* Anti-flash white */
+    --modal-border: #B6A999; /* Khaki */
+
+    /* COLORES PARA EL DEGRADADO DE LA FLECHA (usando Columbia Blue y Wheat) */
+    --arrow-gradient-start: #F4E1B6; /* Wheat (Cálido) */
+    --arrow-gradient-mid: #CADBEC;   /* Columbia blue (Frío) */
+    --arrow-gradient-end: #E5DED3;   /* Bone */
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700&family=Montserrat:wght@400;700&display=swap');
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    height: 100%; 
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body); 
+    /* Fondo con un degradado sutil de Anti-flash white a Bone */
+    background: linear-gradient(180deg, var(--secondary-color) 0%, var(--tertiary-color) 100%); 
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+/* Estilo de la pantalla principal */
+.inventory-fullscreen { 
+    width: 100%;
+    max-width: 500px;
+    min-height: 100vh;
+    background-color: white;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2); 
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: filter 0.3s ease; 
+    position: relative; 
+    z-index: 1; 
+}
+
+/* --- ENCABEZADO PRINCIPAL (Flecha) --- */
+.app-header {
+    padding: 0; 
+    position: relative;
+    text-align: center;
+    border-bottom: 4px solid var(--primary-color); /* Borde Khaki */
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px; 
+    height: 60px; 
+    /* Degradado de la flecha usando los nuevos colores */
+    background: linear-gradient(90deg, var(--arrow-gradient-start), var(--arrow-gradient-mid), var(--arrow-gradient-end));
+    clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%);
+    position: relative; 
+    z-index: 1; 
+}
+
+/* Logo y ajustes */
+.logo-placeholder-left {
+    width: 70px; 
+    height: 35px;
+}
+
+.menu-settings {
+    font-size: 1.8em; 
+    color: var(--text-dark); /* Iconos oscuros */
+    display: flex;
+    align-items: center;
+    gap: 15px; 
+}
+.menu-settings i {
+    cursor: pointer;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.2);
+}
+
+.logo-image-container {
+    padding: 5px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    width: 70px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    margin-right: 5px; 
+    position: relative; 
+    z-index: 2; 
+    margin-left: 0;
+}
+
+.logo-box {
+    display: flex;
+    position: relative;
+    font-size: 1.5em;
+    padding-left: 5px;
+}
+.logo-chart {
+    color: var(--primary-color); /* Icono principal Khaki */
+}
+.logo-dollar {
+    color: var(--primary-color); /* Icono secundario Khaki */
+    font-size: 0.7em;
+    position: absolute;
+    right: -10px;
+    top: 10px;
+}
+
+.menu-cog {
+    font-size: 1.5em; 
+}
+
+.inventory-title {
+    font-family: var(--font-header); 
+    font-size: 2em;
+    color: var(--text-dark); /* Título oscuro */
+    letter-spacing: 1px;
+    /* Sombra del título basada en Bone */
+    text-shadow: 1px 1px 0 var(--tertiary-color), -1px -1px 0 var(--tertiary-color), 2px 2px 0 #999;
+    margin-top: 10px; 
+    margin-bottom: 10px;
+}
+
+/* Separador de estrellas y puntos */
+.separator-dots {
+    color: var(--primary-color); /* Khaki */
+    font-size: 1.5em;
+    margin: 5px 0;
+    display: flex;
+    justify-content: center;
+}
+.separator-dots span {
+    margin: 0 2px;
+}
+
+.inventory-main {
+    padding: 10px 15px;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+/* Botones de Acción (Insertar Producto/Número) */
+.action-buttons-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+.action-button {
+    flex-basis: 48%;
+    background-color: var(--tertiary-color); /* Fondo Bone */
+    color: var(--primary-color); /* Texto Khaki */
+    padding: 8px 5px;
+    font-size: 0.7em;
+    font-weight: bold;
+    text-align: center;
+    border: 2px solid var(--primary-color); /* Borde Khaki */
+    cursor: pointer;
+    line-height: 1.1;
+}
+.arrow-left {
+    clip-path: polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%, 10% 50%);
+    text-align: left;
+    padding-left: 15px;
+}
+.arrow-right {
+    clip-path: polygon(10% 0, 100% 0, 90% 50%, 100% 100%, 10% 100%, 0 50%);
+    text-align: right;
+    padding-right: 15px;
+}
+
+/* Tabla de Inventario */
+.inventory-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+#inventory-list tr {
+    display: grid;
+    grid-template-columns: 45% 30% 25%;
+    border-bottom: 2px dashed var(--line-color); /* Líneas punteadas Khaki */
+    padding: 8px 0;
+    align-items: center;
+}
+#inventory-list .new-product-entry {
+    border-bottom: none;
+    border-top: 1px solid var(--line-color);
+    padding-top: 10px;
+    padding-bottom: 0;
+}
+
+.product-info {
+    text-align: center;
+}
+.product-image {
+    width: 50px; 
+    height: auto;
+    margin-bottom: 5px;
+}
+.product-info small {
+    display: block; 
+    font-size: 0.7em;
+    font-weight: bold;
+    color: var(--text-dark); 
+    font-family: var(--font-body); 
+}
+
+.product-input, .qty-input {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.product-input input, .qty-input input {
+    width: 95%;
+    padding: 5px;
+    border: 1px solid var(--line-color); /* Borde Khaki */
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 0.7em;
+    background-color: var(--secondary-color); /* Fondo Anti-flash white */
+}
+.qty-btn {
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    text-align: center;
+    border-radius: 50%;
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--text-light); /* Texto claro para mejor contraste */
+    border: 2px solid var(--primary-color); /* Borde Khaki */
+    background-color: var(--primary-color); /* Fondo Khaki */
+    font-size: 0.9em;
+    user-select: none;
+}
+.save-changes-btn {
+    width: 70%;
+    padding: 8px;
+    margin: 20px auto;
+    display: block;
+    background-color: var(--tertiary-color); /* Fondo Bone */
+    color: var(--primary-color); /* Texto Khaki */
+    border: 2px solid var(--primary-color);
+    border-radius: 15px;
+    font-family: var(--font-header);
+    font-size: 1.1em;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: all 0.1s;
+}
+
+/* Footer y Redes Sociales */
+.app-footer {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    border-top: 1px solid var(--tertiary-color);
+    margin-top: auto;
+}
+.social-icon {
+    margin: 0 8px;
+    font-size: 1.8em;
+    color: var(--primary-color); /* Khaki */
+}
+
+/* --- ESTILOS DEL MENÚ LATERAL --- */
+
+.menu-label-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; 
+    z-index: 10; 
+}
+
+.Menu {
+    height: 100%;
+    width: 250px; 
+    position: fixed; 
+    top: 0;
+    left: 0;
+    /* Degradado del menú lateral */
+    background: linear-gradient(to bottom, var(--secondary-color), var(--tertiary-color), var(--primary-color));
+    transition: 0.5s ease;
+    transform: translateX(-250px); 
+    font-size: 20px;
+    padding-top: 10px; 
+    pointer-events: auto; 
+}
+
+.menu_titulo {
+    color: var(--text-dark); /* Título oscuro */
+    font-weight: 800;
+    text-align: right;
+    padding: 10px 0;
+    padding-right: 30px;
+    pointer-events: none;
+    font-family: var(--font-header); 
+}
+
+.Menu ul li {
+    list-style: none;
+    padding-left: 20px;
+}
+
+.Menu ul li a {
+    color: var(--text-dark); /* Texto oscuro */
+    font-weight: 500;
+    padding: 9px 0;
+    display: flex;
+    text-transform: capitalize;
+    text-decoration: none;
+    transition: 0.2s ease-out;
+    gap: 10px;
+    font-size: 1em; 
+    padding-left: 10px; 
+}
+
+.Menu ul li:hover a {
+    color: var(--text-light); /* Texto claro en hover */
+    background-color: var(--primary-color); /* Fondo Khaki en hover */
+}
+
+.Menu ul li a i {
+    color: inherit; 
+    min-width: 25px;
+    text-align: center;
+}
+
+
+.lineas-check {
+    display: none;
+}
+
+
+.Lineas {
+    position: fixed; 
+    height: 30px;
+    width: 30px;
+    top: 15px; 
+    left: 10px; 
+    z-index: 20; 
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: var(--tertiary-color); /* Fondo Bone */
+    box-shadow: 0 0 10px var(--primary-color); /* Sombra Khaki */
+    pointer-events: auto; 
+}
+
+.Lineas .common {
+    position: absolute;
+    height: 2px;
+    width: 20px;
+    background-color: var(--primary-color); /* Líneas Khaki */
+    border-radius: 50px;
+    transition: 0.3s ease;
+}
+/* Estilos de las líneas se mantienen */
+.Lineas .top_line {
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.Lineas .middle_line {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+.Lineas .bottom_line {
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+input:checked ~ .Lineas .top_line {
+    left: 2px;
+    top: 14px;
+    width: 25px;
+    transform: rotate(45deg);
+}
+
+input:checked ~ .Lineas .bottom_line {
+    left: 2px;
+    top: 14px;
+    width: 25px;
+    transform: rotate(-45deg);
+}
+
+
+input:checked ~ .Lineas .middle_line {
+    opacity: 0;
+    transform: translateX(20px);
+}
+
+input:checked ~ .Menu {
+    transform: translateX(0);
+    box-shadow: 0 0 15px var(--primary-color);
+}
+
+
+/* --- ESTILOS DEL MODAL (VENTANITA) --- */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+.modal-content {
+    width: 90%;
+    max-width: 300px;
+    background-color: var(--modal-bg); /* Anti-flash white */
+    border: 5px solid var(--modal-border); /* Borde Khaki */
+    border-radius: 5px;
+    padding: 15px;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+    /* Fondo rayado con línea Khaki */
+    background-image: repeating-linear-gradient(to bottom, transparent, transparent 40px, var(--line-color) 40px, var(--line-color) 42px);
+    background-size: 100% 42px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: flex-end;
+}
+.back-btn {
+    font-size: 1.5em;
+    color: var(--text-dark);
+    cursor: pointer;
+    background-color: var(--secondary-color);
+    padding: 5px 8px;
+    border-radius: 50%;
+    border: 2px solid var(--text-dark);
+    box-shadow: 1px 1px 0 var(--text-dark);
+}
+
+.modal-title {
+    font-family: var(--font-header); 
+    font-size: 1.5em;
+    text-align: center;
+    margin: 10px 0 20px;
+    color: var(--text-dark);
+    letter-spacing: 1px;
+}
+
+.image-section {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.product-placeholder-image {
+    width: 100px;
+    height: auto;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+.btn-image-add {
+    background-color: var(--tertiary-color); /* Fondo Bone */
+    color: var(--primary-color); /* Texto Khaki */
+    border: 2px solid var(--primary-color);
+    padding: 5px 10px;
+    font-family: var(--font-body); 
+    font-size: 0.6em;
+    font-weight: bold;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 1px 1px 0 var(--primary-color);
+}
+.input-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding: 0 10px; 
+}
+.input-group label {
+    font-family: var(--font-header); 
+    font-size: 1.2em;
+    color: var(--text-dark);
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.input-group input {
+    width: 120px;
+    padding: 5px 10px;
+    border: 2px solid var(--primary-color); /* Borde Khaki */
+    border-radius: 15px;
+    text-align: center;
+    font-family: var(--font-body); 
+    font-weight: bold;
+    background-color: var(--secondary-color); /* Fondo Anti-flash white */
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+}
+
+.btn-add-product {
+    display: block;
+    width: 80%;
+    margin: 30px auto 10px;
+    background-color: var(--tertiary-color); /* Fondo Bone */
+    color: var(--primary-color); /* Texto Khaki */
+    border: 2px solid var(--primary-color);
+    padding: 10px 15px;
+    font-family: var(--font-header); 
+    font-size: 1em;
+    font-weight: bold;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--primary-color);
+}
+
+.input-group.full-width {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 25px;
+}
+
+.input-group.full-width input {
+    width: 100%;
+    text-align: left;
+    padding-left: 15px;
+    flex-grow: 1; 
+}
+
+.input-group.full-width label {
+    flex-shrink: 0;
+    min-width: 70px;
+    text-align: left;
+}
+
+.custom-logo {
+    width: 100%; /* O el tamaño que necesites */
+    height: 100%;
+    object-fit: contain;
+}
